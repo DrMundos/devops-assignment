@@ -1,16 +1,21 @@
-Write-Host "=== Starting Vagrant VM ==="
+Write-Host "=== Starting DevOps Assignment Deployment ==="
+
+# 1. Start the VM
+Write-Host "=== Running Vagrant Up ==="
 vagrant up
 
-Write-Host "=== Building app with Bazel inside the VM ==="
-vagrant ssh -c "cd /home/vagrant/app && bazel build //app:container"
+# 2. SSH into the VM and build + deploy using Bazel and Helm
+Write-Host "=== Building App with Bazel ==="
+vagrant ssh -c "cd /home/vagrant/app && bazel build //:app"
 
-Write-Host "=== Generating TLS certificates ==="
-vagrant ssh -c "cd /home/vagrant/chart/scripts && python3 generate_tls.py"
+Write-Host "=== Deploying App to k3s via Helm ==="
+vagrant ssh -c "
+  cd /home/vagrant/app/helm &&
+  helm upgrade --install nice-app . --namespace default
+"
 
-Write-Host "=== Deploying app to k3s with Helm ==="
-vagrant ssh -c "cd /home/vagrant/chart && helm uninstall nice --ignore-not-found && helm install nice ."
-
-Write-Host "=== Opening browser ==="
+# 3. Open Chrome to the HTTPS domain
+Write-Host "=== Opening Chrome ==="
 Start-Process "chrome.exe" "https://nice-assignment.local"
 
-Write-Host "=== Deployment complete! ==="
+Write-Host "=== Done! ==="

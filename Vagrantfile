@@ -1,25 +1,29 @@
 Vagrant.configure("2") do |config|
 
-  # Base operating system
-  config.vm.box = "rockylinux/9"
+  # Base OS
+  config.vm.box = "generic/rocky9"
 
-  # VM resources
+  # VM Resources
   config.vm.provider "virtualbox" do |vb|
-    vb.memory = "4096"
-    vb.cpus = 2
+    vb.memory = "8192"    
+    vb.cpus = 4
   end
 
-  # VM hostname
+  # Hostname
   config.vm.hostname = "devops-assignment"
 
-  # Sync the local "app" folder into the VM
+  # Sync app folder
   config.vm.synced_folder "./app", "/home/vagrant/app"
 
-  # Forward essential ports for k3s and ingress
-  config.vm.network "forwarded_port", guest: 6443, host: 6443   # Kubernetes API
-  config.vm.network "forwarded_port", guest: 80, host: 8080     # HTTP
-  config.vm.network "forwarded_port", guest: 443, host: 8443    # HTTPS
+  # Private network for ingress domain
+  config.vm.network "private_network", ip: "192.168.56.10"
 
-  # Provisioning script (we will create "provision.sh" next)
+  # (Optional) Forwarded ports for debugging:
+  config.vm.network "forwarded_port", guest: 80, host: 8080
+  config.vm.network "forwarded_port", guest: 443, host: 8443
+  config.vm.network "forwarded_port", guest: 6443, host: 6443
+
+  # Provision script
   config.vm.provision "shell", path: "provision.sh"
+
 end
