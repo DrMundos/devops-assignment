@@ -1,0 +1,1 @@
+{"virtualbox":{"/home/vagrant/devops-assignment":{"owner":"vagrant","group":"vagrant","mount_options":["dmode=775,fmode=664","uid=1000","gid=1000","_netdev"],"guestpath":"/home/vagrant/devops-assignment","hostpath":"C:/Users/Sahar/Desktop/devops-test/devops-assignment","disabled":false,"__vagrantfile":true}}}

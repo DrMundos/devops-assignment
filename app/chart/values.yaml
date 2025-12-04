@@ -1,12 +1,12 @@
 image:
-  repository: container
+  repository: myapp
   tag: latest
   pullPolicy: Never
 
 service:
+  type: ClusterIP
   port: 3000
 
 ingress:
   enabled: true
   host: nice-assignment.local
-  tlsSecretName: nice-assignment-tls
